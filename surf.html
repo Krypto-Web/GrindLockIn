@@ -167,12 +167,40 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;}
 .gp-toast--warning .gp-toast__icon{color:var(--warning);}
 .gp-toast--info .gp-toast__icon{color:var(--muted);}
 
-.whatsapp-float{position:fixed;bottom:5.5rem;right:1.5rem;z-index:600;display:flex;align-items:center;gap:.5rem;background:#22c55e;color:#fff;padding:.85rem;border-radius:50px;box-shadow:0 8px 20px rgba(34,197,94,.35);transition:padding .2s ease,bottom .2s ease;}
-@media (min-width:641px){.whatsapp-float{bottom:1.5rem;}}
-.whatsapp-float svg{width:22px;height:22px;flex-shrink:0;}
-.whatsapp-float__label{max-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem;font-weight:700;transition:max-width .2s ease;}
-.whatsapp-float:hover{padding:.85rem 1.1rem;}
-.whatsapp-float:hover .whatsapp-float__label{max-width:140px;margin-left:.15rem;}
+.telegram-float{position:fixed;bottom:5.5rem;right:1.5rem;z-index:600;display:flex;align-items:center;gap:.5rem;background:#26A5E4;color:#fff;padding:.85rem;border-radius:50px;box-shadow:0 8px 20px rgba(38,165,228,.35);transition:padding .2s ease,bottom .2s ease;}
+@media (min-width:641px){.telegram-float{bottom:1.5rem;}}
+.telegram-float svg{width:22px;height:22px;flex-shrink:0;}
+.telegram-float__label{max-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem;font-weight:700;transition:max-width .2s ease;}
+.telegram-float:hover{padding:.85rem 1.1rem;}
+.telegram-float:hover .telegram-float__label{max-width:140px;margin-left:.15rem;}
+
+/* gp-mobile-hardening */
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea,.form-control{font-size:16px !important;}
+  .btn{min-height:44px;}
+  .nav__inner{padding-left:1rem;padding-right:1rem;gap:.5rem;}
+  .nav__actions{gap:.4rem;}
+  .nav__actions .btn{padding:.5rem .85rem;font-size:.76rem;min-height:40px;}
+  img,video,iframe{max-width:100%;}
+}
+@media (max-width:380px){ .nav__actions .btn-secondary{display:none;} }
+
+/* gp-mobile-hardening-2 */
+.menu-btn{width:44px;height:44px;align-items:center;justify-content:center;}
+.menu-btn svg{width:26px;height:26px;}
+@media (max-width:899px){.menu-btn{display:flex;}}
+
+.sidebar__badge--paused{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);}
+
+/* Maintenance gate: the page stays closed unless the admin switches Surf & Earn on */
+.maint{display:none;text-align:center;max-width:520px;margin:2.5rem auto;padding:2rem 1.5rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl);}
+.main.is-paused > *:not(#surfMaint){display:none !important;}
+.main.is-paused .maint{display:block;}
+.maint__tag{display:inline-block;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--warning-pale);color:#B45309;padding:.3rem .8rem;border-radius:20px;margin-bottom:1rem;}
+.maint h1{font-size:1.7rem;text-transform:uppercase;margin-bottom:.6rem;}
+.maint p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.maint__btns{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;}
 </style>
 </head>
 <body style="visibility:hidden">
@@ -180,7 +208,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;}
 <nav class="topbar">
   <a href="index" class="logo">
     <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="#0E7C4A"/><path d="M8 14.3l4 4 8-9" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Grind<span class="accent">point</span>
+    <span class="logo__text">Grind<span class="accent">point</span></span>
   </a>
   <div class="topbar__right">
     <div class="balance-pill">Balance: <strong id="navBalance">₦—</strong></div>
@@ -194,7 +222,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;}
       <span class="sidebar__label">Main Menu</span>
       <a href="dashboard" class="sidebar__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
       <a href="ptc" class="sidebar__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>View Ads<span class="sidebar__badge">200</span></a>
-      <a href="surf" class="sidebar__link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Surf &amp; Earn<span class="sidebar__badge sidebar__badge--blue">50</span></a>
+      <a href="surf" class="sidebar__link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Surf &amp; Earn<span class="sidebar__badge sidebar__badge--paused">Paused</span></a>
       <a href="tasks" class="sidebar__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Earn Tasks</a>
       <a href="referral" class="sidebar__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Referrals</a>
       <a href="leaderboard" class="sidebar__link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Leaderboard</a>
@@ -213,7 +241,16 @@ h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;}
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main is-paused">
+    <section class="maint" id="surfMaint">
+      <span class="maint__tag">Under maintenance</span>
+      <h1>Surf &amp; Earn is paused</h1>
+      <p>We are upgrading Surf &amp; Earn to make it fairer and more secure. Your balance and past earnings are safe. You can keep earning in the meantime.</p>
+      <div class="maint__btns">
+        <a href="ptc" class="btn btn-primary">View Ads</a>
+        <a href="tasks" class="btn btn-secondary">Earn Tasks</a>
+      </div>
+    </section>
     <div class="page-head">
       <div class="eyebrow">Higher Rewards</div>
       <h1>Surf &amp; Earn</h1>
@@ -355,16 +392,26 @@ document.addEventListener('visibilitychange',()=>{
 document.addEventListener('DOMContentLoaded',async()=>{
   const auth=await requireAuth();
   if(!auth)return;
+  document.body.style.visibility='';
   _user=auth.user;_profile=auth.profile;
   const name=_profile?.full_name||_user.user_metadata?.full_name||'Grinder';
   document.getElementById('sidebarName').textContent=name;
   document.getElementById('sidebarAvatar').textContent=name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
   document.getElementById('navBalance').textContent=formatNaira(_profile?.balance||0);
   document.getElementById('statBalance').textContent=formatNaira(_profile?.balance||0);
+  if (!(await surfEnabled())) return;   // closed by default: stays on the maintenance notice
+  document.querySelector('.main').classList.remove('is-paused');
   await loadTodayViews();
   renderGrid('all');
   updateStats();
 });
+
+async function surfEnabled(){
+  try {
+    const { data } = await getSupabase().from('site_settings').select('value').eq('key','surf_enabled').maybeSingle();
+    return !!data && data.value === 'true';
+  } catch (e) { return false; }
+}
 
 async function loadTodayViews(){
   const sb=getSupabase();
@@ -503,12 +550,10 @@ document.querySelectorAll('.fpill').forEach(b=>b.addEventListener('click',()=>{
 
 </script>
 
-<a href="https://wa.me/2349034192652?text=Hello%20Grindpoint%20Support%2C%20I%20need%20help%20with%20my%20account."
-   target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-  <span class="whatsapp-float__label">Support</span>
+<a href="https://t.me/GrindPoint_Bot"
+   target="_blank" rel="noopener" class="telegram-float" aria-label="Chat with us on Telegram">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5L2.7 11.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.2-.4-1.7-1.5-1.2z"/></svg>
+  <span class="telegram-float__label">Support</span>
 </a>
 
 <script>
