@@ -83,12 +83,24 @@ h2{font-size:1.4rem;margin-bottom:.9rem;text-transform:uppercase;}
 .telegram-float__label{max-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem;font-weight:700;transition:max-width .2s ease;}
 .telegram-float:hover{padding:.85rem 1.1rem;}
 .telegram-float:hover .telegram-float__label{max-width:140px;margin-left:.15rem;}
+
+/* gp-mobile-hardening */
+html{-webkit-text-size-adjust:100%;}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea,.form-control{font-size:16px !important;}
+  .btn{min-height:44px;}
+  .nav__inner{padding-left:1rem;padding-right:1rem;gap:.5rem;}
+  .nav__actions{gap:.4rem;}
+  .nav__actions .btn{padding:.5rem .85rem;font-size:.76rem;min-height:40px;}
+  img,video,iframe{max-width:100%;}
+}
+@media (max-width:380px){ .nav__actions .btn-secondary{display:none;} }
 </style>
 </head>
 <body>
 
 <nav class="nav">
-  <a href="index" class="logo"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="#0E7C4A"/><path d="M8 14.3l4 4 8-9" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Grind<span class="accent">point</span></a>
+  <a href="index" class="logo"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" fill="#0E7C4A"/><path d="M8 14.3l4 4 8-9" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo__text">Grind<span class="accent">point</span></span></a>
 </nav>
 
 <div class="wrap">
@@ -116,7 +128,7 @@ h2{font-size:1.4rem;margin-bottom:.9rem;text-transform:uppercase;}
 <script src="js/supabase-config.js"></script>
 <script src="js/main.js"></script>
 
-<a href="https://t.me/Grind_Point_Bot" target="_blank" rel="noopener" class="telegram-float" aria-label="Chat with us on Telegram">
+<a href="https://t.me/GrindPoint_Bot" target="_blank" rel="noopener" class="telegram-float" aria-label="Chat with us on Telegram">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5L2.7 11.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.2-.4-1.7-1.5-1.2z"/></svg>
   <span class="telegram-float__label">Support</span>
 </a>
